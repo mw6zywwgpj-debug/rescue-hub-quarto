@@ -1,0 +1,873 @@
+{
+  "generated_at": "2026-11-27 23:32",
+  "summary": {
+    "total_entries": 120,
+    "named_items": 119,
+    "missing_item_entries": 1,
+    "distinct_nicknames": 53,
+    "dog_food_jin": 760,
+    "cat_food_jin": 39,
+    "mixed_food_jin": 10,
+    "unweighted_dog_food_entries": 2,
+    "unweighted_cat_food_entries": 1,
+    "pending_classification": 1,
+    "sheet_count": 2
+  },
+  "categories": [
+    {
+      "name": "食物加饮用水",
+      "count": 50
+    },
+    {
+      "name": "毛毯、被褥与窝垫",
+      "count": 22
+    },
+    {
+      "name": "医疗、卫生与护理",
+      "count": 25
+    },
+    {
+      "name": "衣物与取暖",
+      "count": 17
+    },
+    {
+      "name": "生活设备",
+      "count": 4
+    }
+  ],
+  "records": [
+    {
+      "name": "仙贝",
+      "item": "蛋白粉",
+      "qty": "2罐",
+      "category": "食物加饮用水",
+      "subcategory": "食品及营养品"
+    },
+    {
+      "name": "仙贝",
+      "item": "厚毛毯",
+      "qty": "",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "毛毯与被褥"
+    },
+    {
+      "name": "仙贝",
+      "item": "光明牛奶",
+      "qty": "1箱",
+      "category": "食物加饮用水",
+      "subcategory": "食品及营养品"
+    },
+    {
+      "name": "仙贝",
+      "item": "雀巢蛋白粉",
+      "qty": "2盒",
+      "category": "食物加饮用水",
+      "subcategory": "食品及营养品"
+    },
+    {
+      "name": "仙贝",
+      "item": "羊毛雪地靴",
+      "qty": "",
+      "category": "衣物与取暖",
+      "subcategory": "衣服鞋帽"
+    },
+    {
+      "name": "仙贝",
+      "item": "狗粮",
+      "qty": "40斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "仙贝",
+      "item": "狗粮",
+      "qty": "40斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "床垫",
+      "qty": "1",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "猫狗窝、床垫与暖垫"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "床垫（给姐姐）",
+      "qty": "1",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "猫狗窝、床垫与暖垫"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "藕粉",
+      "qty": "",
+      "category": "食物加饮用水",
+      "subcategory": "粮食与谷物"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "关节喷雾",
+      "qty": "",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "消炎药",
+      "qty": "",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "梨膏糖",
+      "qty": "",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "毛毡",
+      "qty": "",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "保暖织物"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "葡萄糖液",
+      "qty": "",
+      "category": "医疗、卫生与护理",
+      "subcategory": "葡萄糖补给"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "猫垫子",
+      "qty": "",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "猫狗窝、床垫与暖垫"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "狗粮",
+      "qty": "40斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "狗粮",
+      "qty": "40斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "止血粉",
+      "qty": "6瓶",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "宠物止血药",
+      "qty": "6枝",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "云南白药喷雾",
+      "qty": "2枝",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "莫匹罗星软膏",
+      "qty": "3板",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "红花骨小喷雾",
+      "qty": "2瓶",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "暖贴",
+      "qty": "30",
+      "category": "衣物与取暖",
+      "subcategory": "暖贴与暖手宝"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "腰贴",
+      "qty": "12",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "云南白药碘油酒棉签",
+      "qty": "100枝",
+      "category": "医疗、卫生与护理",
+      "subcategory": "消毒、清洁与日常护理"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "酒精棉签",
+      "qty": "50支",
+      "category": "医疗、卫生与护理",
+      "subcategory": "消毒、清洁与日常护理"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "云南白药冻疮膏",
+      "qty": "3枝",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "厚垫",
+      "qty": "",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "猫狗窝、床垫与暖垫"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "保暖袜子",
+      "qty": "",
+      "category": "衣物与取暖",
+      "subcategory": "衣服鞋帽"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "厚子",
+      "qty": "",
+      "category": "待核对",
+      "subcategory": "待核对"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "暖垫",
+      "qty": "8",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "猫狗窝、床垫与暖垫"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "葡萄糖液",
+      "qty": "",
+      "category": "医疗、卫生与护理",
+      "subcategory": "葡萄糖补给"
+    },
+    {
+      "name": "TOVY🐈",
+      "item": "绒布",
+      "qty": "2斤",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "保暖织物"
+    },
+    {
+      "name": "WIMM",
+      "item": "鸡胸肉",
+      "qty": "50袋",
+      "category": "食物加饮用水",
+      "subcategory": "宠物肉类与零食"
+    },
+    {
+      "name": "WIMM",
+      "item": "猫窝",
+      "qty": "8",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "猫狗窝、床垫与暖垫"
+    },
+    {
+      "name": "WIMM",
+      "item": "毯子",
+      "qty": "",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "毛毯与被褥"
+    },
+    {
+      "name": "WIMM",
+      "item": "百多邦药膏",
+      "qty": "",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "WIMM",
+      "item": "碘伏",
+      "qty": "",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "WIMM",
+      "item": "保暖帽",
+      "qty": "",
+      "category": "衣物与取暖",
+      "subcategory": "衣服鞋帽"
+    },
+    {
+      "name": "WIMM",
+      "item": "猫粮",
+      "qty": "3袋",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "WIMM",
+      "item": "棉被",
+      "qty": "",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "毛毯与被褥"
+    },
+    {
+      "name": "WIMM",
+      "item": "暖垫",
+      "qty": "",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "猫狗窝、床垫与暖垫"
+    },
+    {
+      "name": "WIMM",
+      "item": "八宝粥",
+      "qty": "",
+      "category": "食物加饮用水",
+      "subcategory": "食品及营养品"
+    },
+    {
+      "name": "WIMM",
+      "item": "照明灯",
+      "qty": "",
+      "category": "生活设备",
+      "subcategory": "家用及安全用品"
+    },
+    {
+      "name": "WIMM",
+      "item": "医用棉签",
+      "qty": "",
+      "category": "医疗、卫生与护理",
+      "subcategory": "消毒、清洁与日常护理"
+    },
+    {
+      "name": "WIMM",
+      "item": "五黑粉",
+      "qty": "",
+      "category": "食物加饮用水",
+      "subcategory": "粮食与谷物"
+    },
+    {
+      "name": "Ailey Leung",
+      "item": "玉米面",
+      "qty": "60斤",
+      "category": "食物加饮用水",
+      "subcategory": "粮食与谷物"
+    },
+    {
+      "name": "Ailey Leung",
+      "item": "狗粮",
+      "qty": "40斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "YYYannis",
+      "item": "狗粮",
+      "qty": "40斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "drownin",
+      "item": "炭",
+      "qty": "20斤",
+      "category": "衣物与取暖",
+      "subcategory": "煤炭与燃料"
+    },
+    {
+      "name": "大路",
+      "item": "电水壶",
+      "qty": "1",
+      "category": "生活设备",
+      "subcategory": "家用及安全用品"
+    },
+    {
+      "name": "岚",
+      "item": "厚毛毯",
+      "qty": "10件",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "毛毯与被褥"
+    },
+    {
+      "name": "。",
+      "item": "狗粮",
+      "qty": "60斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "Seji",
+      "item": "鸡蛋",
+      "qty": "40枚",
+      "category": "食物加饮用水",
+      "subcategory": "食品及营养品"
+    },
+    {
+      "name": "Seji",
+      "item": "大米",
+      "qty": "10斤",
+      "category": "食物加饮用水",
+      "subcategory": "粮食与谷物"
+    },
+    {
+      "name": "Seji",
+      "item": "一氧化碳传感器",
+      "qty": "",
+      "category": "生活设备",
+      "subcategory": "家用及安全用品"
+    },
+    {
+      "name": "Seji",
+      "item": "被子",
+      "qty": "1件",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "毛毯与被褥"
+    },
+    {
+      "name": "Lana",
+      "item": "被子",
+      "qty": "2件",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "毛毯与被褥"
+    },
+    {
+      "name": "Lana",
+      "item": "毛毯",
+      "qty": "4件",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "毛毯与被褥"
+    },
+    {
+      "name": "Lana",
+      "item": "狗粮",
+      "qty": "10斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "Lana",
+      "item": "猫粮",
+      "qty": "10斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "时日曷丧",
+      "item": "狗粮",
+      "qty": "40斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "时日曷丧",
+      "item": "雪地靴",
+      "qty": "",
+      "category": "衣物与取暖",
+      "subcategory": "衣服鞋帽"
+    },
+    {
+      "name": "时日曷丧",
+      "item": "保暖裤",
+      "qty": "2条",
+      "category": "衣物与取暖",
+      "subcategory": "衣服鞋帽"
+    },
+    {
+      "name": "时日曷丧",
+      "item": "厚被",
+      "qty": "1条",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "毛毯与被褥"
+    },
+    {
+      "name": "Lovebite7uis",
+      "item": "八宝粥",
+      "qty": "12罐",
+      "category": "食物加饮用水",
+      "subcategory": "食品及营养品"
+    },
+    {
+      "name": "Lovebite7uis",
+      "item": "麦片",
+      "qty": "17包",
+      "category": "食物加饮用水",
+      "subcategory": "粮食与谷物"
+    },
+    {
+      "name": "珏",
+      "item": "马油护手霜",
+      "qty": "2",
+      "category": "医疗、卫生与护理",
+      "subcategory": "消毒、清洁与日常护理"
+    },
+    {
+      "name": "猪骨",
+      "item": "狗粮猫粮",
+      "qty": "10斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "WIMM",
+      "item": "毛巾、护手霜、面霜、润唇膏",
+      "qty": "各1件",
+      "category": "医疗、卫生与护理",
+      "subcategory": "消毒、清洁与日常护理"
+    },
+    {
+      "name": "WIMM",
+      "item": "猫粮",
+      "qty": "9斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "WIMM",
+      "item": "炭",
+      "qty": "",
+      "category": "衣物与取暖",
+      "subcategory": "煤炭与燃料"
+    },
+    {
+      "name": "老儿子朴成淏的脚皮",
+      "item": "煤炭",
+      "qty": "10斤",
+      "category": "衣物与取暖",
+      "subcategory": "煤炭与燃料"
+    },
+    {
+      "name": "🐱",
+      "item": "飲用水",
+      "qty": "3箱 5L*4桶",
+      "category": "食物加饮用水",
+      "subcategory": "饮用水"
+    },
+    {
+      "name": "🐱",
+      "item": "消毒液",
+      "qty": "1瓶",
+      "category": "医疗、卫生与护理",
+      "subcategory": "消毒、清洁与日常护理"
+    },
+    {
+      "name": "🐱",
+      "item": "云南傷口噴霧",
+      "qty": "3支",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "🐱",
+      "item": "抽紙",
+      "qty": "10包",
+      "category": "医疗、卫生与护理",
+      "subcategory": "消毒、清洁与日常护理"
+    },
+    {
+      "name": "🐱",
+      "item": "不鏽鋼大兜",
+      "qty": "6個",
+      "category": "生活设备",
+      "subcategory": "家用及安全用品"
+    },
+    {
+      "name": "杨博文媳妇儿",
+      "item": "狗粮",
+      "qty": "10斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "杨博文媳妇儿",
+      "item": "暖宝宝",
+      "qty": "30",
+      "category": "衣物与取暖",
+      "subcategory": "暖贴与暖手宝"
+    },
+    {
+      "name": "离子狗",
+      "item": "帽子围脖",
+      "qty": "各1",
+      "category": "衣物与取暖",
+      "subcategory": "衣服鞋帽"
+    },
+    {
+      "name": "DNA#1008",
+      "item": "加厚狗窝加大号",
+      "qty": "1个",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "猫狗窝、床垫与暖垫"
+    },
+    {
+      "name": "陈奕恒",
+      "item": "狗窝",
+      "qty": "",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "猫狗窝、床垫与暖垫"
+    },
+    {
+      "name": "陈奕恒",
+      "item": "保暖狗窝/鸭肉梨零食冻干",
+      "qty": "2个/2袋",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "猫狗窝、床垫与暖垫"
+    },
+    {
+      "name": "金桐儇",
+      "item": "狗粮",
+      "qty": "20斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "Yeet_",
+      "item": "五常大米",
+      "qty": "10斤",
+      "category": "食物加饮用水",
+      "subcategory": "粮食与谷物"
+    },
+    {
+      "name": "陈浚铭媳妇儿",
+      "item": "狗粮",
+      "qty": "狗粮20斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "步行太阳_",
+      "item": "毛毯",
+      "qty": "毛毯9条",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "毛毯与被褥"
+    },
+    {
+      "name": "鱼",
+      "item": "狗粮",
+      "qty": "40斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "鱼",
+      "item": "跌打损伤膏",
+      "qty": "20贴，万花油两瓶",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "鱼",
+      "item": "狗粮",
+      "qty": "40斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "饺饺",
+      "item": "狗粮",
+      "qty": "20斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "re",
+      "item": "鱼油鸡胸肉",
+      "qty": "100包",
+      "category": "食物加饮用水",
+      "subcategory": "宠物肉类与零食"
+    },
+    {
+      "name": "栗栗媳妇儿",
+      "item": "防滑高帮棉拖鞋",
+      "qty": "1双",
+      "category": "衣物与取暖",
+      "subcategory": "衣服鞋帽"
+    },
+    {
+      "name": "Yoko",
+      "item": "狗粮",
+      "qty": "20斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "Sep.",
+      "item": "狗粮",
+      "qty": "20斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "沈载伦媳妇儿",
+      "item": "云南白药粉",
+      "qty": "3盒",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "Song",
+      "item": "煤炭",
+      "qty": "20斤",
+      "category": "衣物与取暖",
+      "subcategory": "煤炭与燃料"
+    },
+    {
+      "name": "酱酱",
+      "item": "狗粮",
+      "qty": "60斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "布丁卷",
+      "item": "狗粮",
+      "qty": "10斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "崔机龟",
+      "item": "狗粮",
+      "qty": "1箱",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "多多",
+      "item": "狗粮",
+      "qty": "40斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "水猴",
+      "item": "一次性暖手宝",
+      "qty": "60片",
+      "category": "衣物与取暖",
+      "subcategory": "暖贴与暖手宝"
+    },
+    {
+      "name": "水猴大王",
+      "item": "怡宝饮用水",
+      "qty": "一箱",
+      "category": "食物加饮用水",
+      "subcategory": "饮用水"
+    },
+    {
+      "name": "樱桃小王子",
+      "item": "狗粮",
+      "qty": "20斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "张汤圆",
+      "item": "猫粮",
+      "qty": "20斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "开花的消防栓",
+      "item": "狗粮",
+      "qty": "20斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "Yokojohn",
+      "item": "狗粮",
+      "qty": "40斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "卢小猴",
+      "item": "保暖背心，拖鞋",
+      "qty": "",
+      "category": "衣物与取暖",
+      "subcategory": "衣服鞋帽"
+    },
+    {
+      "name": "敏哥呀",
+      "item": "防风裤套",
+      "qty": "",
+      "category": "衣物与取暖",
+      "subcategory": "衣服鞋帽"
+    },
+    {
+      "name": "敏哥呀",
+      "item": "垫被",
+      "qty": "",
+      "category": "毛毯、被褥与窝垫",
+      "subcategory": "毛毯与被褥"
+    },
+    {
+      "name": "SaltyFish🐟",
+      "item": "玉米粉",
+      "qty": "3斤",
+      "category": "食物加饮用水",
+      "subcategory": "粮食与谷物"
+    },
+    {
+      "name": "小伤",
+      "item": "鱼油鸡胸肉",
+      "qty": "100包",
+      "category": "食物加饮用水",
+      "subcategory": "宠物肉类与零食"
+    },
+    {
+      "name": "谁在伦理",
+      "item": "云南白药粉",
+      "qty": "3盒",
+      "category": "医疗、卫生与护理",
+      "subcategory": "药品与外用护理"
+    },
+    {
+      "name": "美术状元倪高考加油",
+      "item": "狗粮",
+      "qty": "",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "yutiii",
+      "item": "手套",
+      "qty": "",
+      "category": "衣物与取暖",
+      "subcategory": "衣服鞋帽"
+    },
+    {
+      "name": "seoseong",
+      "item": "狗粮",
+      "qty": "20斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    },
+    {
+      "name": "天地纵横布丁卷！",
+      "item": "狗粮",
+      "qty": "10斤",
+      "category": "食物加饮用水",
+      "subcategory": "宠物主粮"
+    }
+  ]
+}

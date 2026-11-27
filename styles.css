@@ -1,0 +1,402 @@
+/* ============================================================
+   Rescue shelter website
+   Unified editorial style: charcoal, warm white, subtle gray
+   Replace the existing styles.css with this entire file.
+   ============================================================ */
+
+/* 1. Global palette and type */
+:root {
+  --rescue-ink: #222220;
+  --rescue-muted: #777570;
+  --rescue-accent: #222220;
+  --rescue-wash: #f8f7f4;
+  --rescue-paper: #ffffff;
+  --rescue-line: #e5e2dc;
+  --rescue-line-strong: #dcd9d3;
+}
+
+body {
+  color: var(--rescue-ink);
+  background: var(--rescue-paper);
+  font-family: "PingFang SC", "Noto Sans SC", "Source Han Sans SC",
+               -apple-system, BlinkMacSystemFont, "Microsoft YaHei",
+               system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  color: var(--rescue-ink);
+  letter-spacing: -0.018em;
+  line-height: 1.4;
+  font-weight: 550;
+}
+
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.35rem; margin-top: 1.8rem; margin-bottom: .8rem; }
+h3 { font-size: 1.12rem; margin-top: 1.5rem; margin-bottom: .65rem; }
+
+.quarto-title-block .title { font-size: 1.8rem; }
+.quarto-title-block .subtitle {
+  font-size: .95rem;
+  font-weight: 400;
+  color: var(--rescue-muted);
+}
+
+p { line-height: 1.8; margin-bottom: .9rem; }
+a { color: var(--rescue-ink); text-underline-offset: 3px; }
+a:hover { color: #55534f; }
+
+/* 2. Introduction panel (existing Quarto pages) */
+.hero-panel {
+  background: var(--rescue-wash);
+  border: 1px solid var(--rescue-line);
+  border-radius: 6px;
+  padding: 1.5rem 1.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.hero-panel h2 {
+  margin-top: 0;
+  margin-bottom: .7rem;
+  color: var(--rescue-ink);
+  font-size: 1.15rem;
+}
+
+.hero-panel p { margin-bottom: .5rem; line-height: 1.75; }
+.hero-panel p:last-child { margin-bottom: 0; }
+.hero-panel.database-box,
+.hero-panel.database-box p { font-size: .875rem; }
+.hero-panel.database-box strong { font-size: inherit; }
+
+/* 3. Shelter overview cards (kept for older pages) */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: .85rem;
+  margin: 1.1rem 0 1.6rem;
+}
+
+.info-tile {
+  border: 1px solid var(--rescue-line);
+  border-radius: 6px;
+  padding: .5rem .8rem;
+  background: var(--rescue-paper);
+}
+
+.info-tile strong {
+  display: block;
+  color: var(--rescue-muted);
+  font-size: .88rem;
+  font-weight: 550;
+  margin-bottom: .35rem;
+}
+
+.info-tile p {
+  font-size: .95rem;
+  line-height: 1.65;
+  margin-bottom: .35rem;
+}
+
+.info-tile p:last-child { margin-bottom: 0; }
+.info-tile span { display: block; font-size: 1rem; font-weight: 600; }
+
+.shelter-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .7rem;
+  width: 100%;
+  max-width: 560px;
+}
+
+.shelter-overview > .start-date,
+.shelter-overview > .info-tile:first-child,
+.shelter-overview > .full-width {
+  grid-column: 1 / -1;
+}
+
+.shelter-overview .stat-tile {
+  background: var(--rescue-wash);
+  border: 1px solid var(--rescue-line);
+  border-radius: 6px;
+  padding: .8rem .85rem;
+}
+
+.shelter-overview .stat-tile p:first-child {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin-bottom: .55rem;
+}
+
+.shelter-overview .stat-icon {
+  display: inline;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.shelter-overview .stat-tile strong {
+  display: inline;
+  color: var(--rescue-muted);
+  font-size: .76rem;
+  font-weight: 550;
+  margin: 0;
+}
+
+.shelter-overview .stat-number {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--rescue-ink);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.shelter-overview .stat-date { font-size: 1.05rem; }
+.shelter-overview .stat-tile p:last-child { margin-bottom: 0; }
+
+/* 4. Notices and tables */
+.notice,
+.donation-note {
+  border: 0;
+  border-left: 2px solid var(--rescue-line-strong);
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 0 8px 18px;
+  margin: 24px 0 36px;
+  font-size: .9rem;
+  line-height: 1.9;
+  color: #62615d;
+}
+
+.notice strong,
+.donation-note strong {
+  color: var(--rescue-ink);
+  font-weight: 600;
+}
+
+.edit-hint { color: var(--rescue-muted); font-size: .875rem; }
+
+table { font-size: .9rem; }
+table th,
+table td {
+  padding: .5rem .65rem;
+  line-height: 1.65;
+  border-color: var(--rescue-line);
+}
+
+table thead th {
+  color: var(--rescue-ink);
+  font-weight: 600;
+}
+
+/* 5. Auto-generated donation overview */
+.donation-thanks-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 570px;
+  padding: 1.7rem 1.85rem;
+  margin: 1.2rem 0 2rem;
+  border: 1px solid var(--rescue-line);
+  border-radius: 6px;
+  background: var(--rescue-wash);
+  box-shadow: none;
+  color: var(--rescue-ink);
+  font-family: inherit;
+}
+
+.donation-thanks-card::before { content: none; }
+
+.donation-thanks-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  margin-bottom: .7rem;
+}
+
+.donation-thanks-badge {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--rescue-muted);
+  font-size: .78rem;
+  font-weight: 450;
+}
+
+.donation-thanks-photo {
+  display: block;
+  flex-shrink: 0;
+  width: 118px;
+  height: 116px;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  filter: none;
+  transform: none;
+}
+
+.donation-thanks-intro {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.85;
+  color: #484743;
+  margin-bottom: 1.2rem;
+}
+
+.donation-thanks-intro strong {
+  color: var(--rescue-ink);
+  font-weight: 600;
+}
+
+.donation-thanks-caption {
+  font-size: .8rem;
+  font-weight: 450;
+  color: var(--rescue-muted);
+  margin-bottom: .3rem;
+}
+
+.donation-thanks-amount {
+  font-size: clamp(2rem, 6vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.035em;
+  color: var(--rescue-ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  margin-bottom: 1.3rem;
+}
+
+.donation-currency { font-size: .65em; font-weight: 500; }
+
+.donation-thanks-message {
+  border-top: 1px solid var(--rescue-line-strong);
+  padding-top: .95rem;
+  font-size: .88rem;
+  line-height: 1.75;
+  color: #62615d;
+  margin-bottom: 0;
+}
+
+/* 6. Donation search form
+   Selectors starting with 'body' deliberately take precedence over
+   the old inline <style> inside donations.qmd. No JS changes needed. */
+body .donation-search-box {
+  max-width: 600px;
+  border: 1px solid var(--rescue-line);
+  border-radius: 6px;
+  padding: 24px;
+  margin: 1rem 0;
+  background: var(--rescue-wash);
+  box-shadow: none;
+  color: var(--rescue-ink);
+  font-family: inherit;
+}
+
+body .donation-search-controls { display: flex; gap: 10px; }
+
+body .donation-search-controls select,
+body .donation-search-controls input {
+  padding: 12px;
+  min-height: 44px;
+  border: 1px solid var(--rescue-line-strong);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--rescue-ink);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+body .donation-search-controls select { flex-shrink: 0; }
+body .donation-search-controls input { flex: 1; min-width: 0; }
+
+body .donation-search-controls select:focus-visible,
+body .donation-search-controls input:focus-visible {
+  outline: 2px solid #85837e;
+  outline-offset: 2px;
+}
+
+body .donation-search-controls button {
+  padding: 12px 19px;
+  min-height: 44px;
+  border: 1px solid var(--rescue-ink);
+  border-radius: 4px;
+  background: var(--rescue-ink);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+body .donation-search-controls button:hover { background: #484742; }
+body .donation-search-controls button:focus-visible {
+  outline: 2px solid #85837e;
+  outline-offset: 2px;
+}
+
+body #donor-result { margin-top: 1rem; line-height: 1.7; }
+body #donor-result:empty { display: none; }
+
+body .donation-result-item {
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--rescue-line);
+}
+body .donation-result-item:last-child { border-bottom: 0; }
+
+body .donation-total {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--rescue-ink);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+body .donor-status {
+  font-size: .8rem;
+  color: var(--rescue-muted);
+  margin-top: .7rem;
+  margin-bottom: 0;
+}
+
+/* 7. Responsive layout */
+@media (max-width: 700px) {
+  .shelter-overview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 100%;
+    gap: .4rem;
+  }
+
+  .shelter-overview .stat-tile { padding: .6rem .45rem; }
+  .shelter-overview .stat-tile strong { font-size: .68rem; }
+  .shelter-overview .stat-number { font-size: 1.1rem; }
+
+  .hero-panel { padding: 1.1rem 1.2rem; }
+  .hero-panel h2 { font-size: 1.1rem; }
+  h1, .quarto-title-block .title { font-size: 1.65rem; }
+  h2 { font-size: 1.28rem; }
+  h3 { font-size: 1.1rem; }
+}
+
+@media (max-width: 600px) {
+  .donation-thanks-card { padding: 1.2rem; }
+  .donation-thanks-photo { width: 93px; height: 93px; }
+  .donation-thanks-intro { font-size: .93rem; }
+  .donation-thanks-amount { font-size: 2rem; }
+}
+
+@media (max-width: 480px) {
+  body .donation-search-box { padding: 18px; }
+  body .donation-search-controls { flex-wrap: wrap; gap: 8px; }
+  body .donation-search-controls input { min-width: 50%; }
+  .notice, .donation-note { font-size: 13px; }
+}
