@@ -1,0 +1,135 @@
+---
+title: "救助站目前的情况"
+page-layout: full
+toc: false
+title-block-style: none
+---
+
+```{=html}
+<style>
+.shelter-status {
+  --ink: #141414;
+  --muted: #717171;
+  --line: #d8d8d8;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: clamp(26px,7vw,70px) clamp(18px,5vw,38px) 110px;
+  font-family: "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  font-weight: 400;
+}
+.shelter-status .status-back {
+  display: inline-block;
+  margin-bottom: clamp(42px,9vw,84px);
+  color: var(--ink);
+  font-size: 13px;
+  text-decoration: none;
+}
+.shelter-status h1 {
+  margin: 0 0 45px;
+  font-size: clamp(34px,7.8vw,62px);
+  font-weight: 450;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+}
+.shelter-status h2 {
+  margin: 70px 0 23px;
+  font-size: clamp(22px,5vw,29px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+.shelter-status .status-links { border-top: 1px solid var(--line); }
+.shelter-status .status-link {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 24px;
+  align-items: center;
+  min-height: 76px;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: clamp(18px,4.5vw,23px);
+  font-weight: 450;
+  letter-spacing: -.02em;
+}
+.shelter-status .status-link:hover { opacity: .62; }
+.shelter-status .status-link span:last-child { justify-self: end; font-size: 18px; }
+/* The infrastructure entry is visually equal to other navigation rows. */
+.shelter-status .status-links .status-detail {
+  border-bottom: 1px solid var(--line);
+}
+.shelter-status .status-links .status-detail-toggle {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 24px;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 16px 0;
+  margin: 0;
+  list-style: none;
+  cursor: pointer;
+  font-size: clamp(18px,4.5vw,23px);
+  font-weight: 450;
+  letter-spacing: -.02em;
+}
+.shelter-status .status-detail-toggle::-webkit-details-marker { display: none; }
+.shelter-status .status-detail-toggle::marker { content: ''; }
+.shelter-status .status-detail-toggle .status-expand {
+  font-size: 24px;
+  font-weight: 300;
+  justify-self: end;
+  transition: transform .2s ease;
+}
+.shelter-status .status-detail[open] .status-expand { transform: rotate(45deg); }
+.shelter-status .status-detail .status-copy {
+  padding: 6px 0 30px;
+  max-width: 680px;
+}
+.shelter-status p {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 2.05;
+  margin: 0 0 20px;
+  color: #303030;
+}
+.shelter-status a:focus-visible, .shelter-status summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+@media (max-width:600px) {
+  .shelter-status { padding: 32px 20px 70px; }
+  .shelter-status p { font-size: 14px; line-height: 1.95; }
+}
+</style>
+
+<main class="shelter-status">
+  <a class="status-back" href="index.html">← 返回首页</a>
+  <h1>救助站目前的情况</h1>
+
+  <nav class="status-links" aria-label="目前情况相关页面">
+    <a class="status-link" href="spending.html"><span>款项使用</span><span aria-hidden="true">↗</span></a>
+    <a class="status-link" href="supplies.html"><span>狗粮与日常物资／每月花费</span><span aria-hidden="true">↗</span></a>
+    <a class="status-link" href="medical.html"><span>绝育与就医</span><span aria-hidden="true">↗</span></a>
+    <details class="status-detail">
+      <summary class="status-detail-toggle"><span>居住环境与基础设施</span><span class="status-expand" aria-hidden="true">+</span></summary>
+      <div class="status-copy">
+        <p>目前，救助站所在的院子无法接通自来水。院里虽然有一口井，但井水很苦，冬天还会结冰，没办法正常使用。</p>
+        <p>平时，刘女士需要骑着三轮车，带上水桶去附近的水厂，一桶桶接水，再运回院子，供狗狗饮水、做饭和日常清洁使用。偶尔也会有志愿者寄来桶装水。</p>
+        <p>院里的供电主线比较细，承受不了太大的用电负荷，目前只能使用一些小功率电器，无法使用大功率取暖设备。</p>
+        <p>2026年年初，院子曾因电路老化发生火灾，因此用电安全也是目前需要改善的问题。</p>
+        <p>由于无法使用大功率电器，院子里目前主要依靠烧煤取暖。</p>
+        <p>宁夏的冬天十分寒冷，而质量好一些、烟尘较少的煤，每吨需要2000至3000元。对于刘女士来说，这是一笔很大的开销。</p>
+        <p>目前，取暖用煤主要靠志愿者捐赠和资助，但这些帮助并不固定，救助站每年冬天的取暖仍然没有稳定的保障。</p>
+      </div>
+    </details>
+  </nav>
+
+  <section aria-label="来自网络平台的帮助">
+    <h2>来自网络平台的帮助</h2>
+    <p>随着刘女士的经历被更多人了解，来自不同网络平台的网友陆续开始为救助站提供帮助，包括捐款、寄送狗粮、煤炭和保暖物资等。近期，刘女士看牙医的费用、部分狗粮和冬季取暖物资也得到了好心人的资助。</p>
+    <p>与此同时，一些网友自发成为线上志愿者，帮助刘女士联系物资、整理捐款和支出记录，并将救助站的实际需求和最新情况分享给更多人。</p>
+    <p>目前，线上志愿者主要负责信息整理、物资协调和财务记录等工作。救助站的日常照护仍由刘女士承担，女儿偶尔回来帮忙，尚没有固定的线下志愿者。</p>
+  </section>
+
+</main>
+```

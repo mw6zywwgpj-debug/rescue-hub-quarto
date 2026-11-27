@@ -1,0 +1,219 @@
+---
+title: "善款公示"
+subtitle: "捐款记录与说明"
+---
+
+
+::: {.donation-note}
+**重要说明：** 本页捐款记录由志愿者每周与刘女士核对后整理，并非实时收款流水。每周日中午12点前更新本周的捐款记录。
+:::
+
+
+
+{{< include _generated/donation_overview.qmd >}}
+
+
+
+## 个人捐款查询
+
+**微信：** 请输入捐款时使用的群昵称，英文字母区分大小写。如果昵称包含文字和 Emoji，可以省略 Emoji；如果昵称完全由 Emoji 组成，则需输入对应的 Emoji。
+
+**支付宝：** 查询方式同上。如果查不到请尝试输入自己真实姓名的最后一个字，例如 `**路`，只需输入最后一个字 `路`。相同尾字可能对应不同捐款人。
+
+```{=html}
+<div class="donation-search-box">
+  <div class="donation-search-controls">
+    <select id="donor-platform" aria-label="捐款渠道">
+      <option value="微信">微信</option>
+      <option value="支付宝">支付宝</option>
+    </select>
+    <input id="donor-name" type="text" placeholder="请输入群昵称" aria-label="查询姓名或昵称">
+    <button id="donor-search" type="button">查询</button>
+  </div>
+  <div id="donor-result" aria-live="polite"></div>
+</div>
+
+<style>
+.donation-search-box {
+  max-width: 600px;
+  border: 1px solid #dce5e6;
+  border-radius: 12px;
+  padding: 1.1rem;
+  margin: 1rem 0;
+  background: #fafcfb;
+}
+.donation-search-controls { display: flex; gap: 0.5rem; }
+.donation-search-controls select,
+.donation-search-controls input {
+  padding: 0.6rem 0.65rem;
+  border: 1px solid #dce5e6;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.9rem;
+}
+.donation-search-controls select { flex-shrink: 0; }
+.donation-search-controls input { flex: 1; min-width: 0; }
+.donation-search-controls button {
+  padding: 0.6rem 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background: #286b71;
+  color: #fff;
+  cursor: pointer;
+}
+.donation-search-controls button:hover { background: #20585d; }
+#donor-result { margin-top: 1rem; line-height: 1.7; }
+#donor-result:empty { display: none; }
+.donation-result-item { padding: 0.65rem 0; border-bottom: 1px solid #e6eeeb; }
+.donation-result-item:last-child { border-bottom: 0; }
+.donation-total { font-size: 1.35rem; font-weight: 650; color: #243746; }
+.donor-status { font-size: 0.8rem; color: #647586; margin-top: 0.7rem; margin-bottom: 0; }
+@media (max-width: 480px) {
+  .donation-search-box { padding: 0.8rem; }
+  .donation-search-controls { flex-wrap: wrap; }
+  .donation-search-controls input { min-width: 50%; }
+}
+</style>
+
+<script>
+(() => {
+  let records = null
+  const input = document.getElementById("donor-name")
+  const platform = document.getElementById("donor-platform")
+  const result = document.getElementById("donor-result")
+  const status = document.getElementById("donor-status")
+
+  function withoutEmoji(value) {
+    const original = String(value ?? "").normalize("NFC").trim()
+    const cleaned = original
+      .replace(/[0-9#*]\uFE0F?\u20E3/gu, "")
+      .replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}]/gu, "")
+      .replace(/[\uFE0E\uFE0F\u200D\u20E3]/gu, "")
+      .trim()
+    // An emoji-only nickname must still be searchable by its emoji.
+    return cleaned || original
+  }
+
+  fetch("./data/donation_summary.json")
+    .then(response => {
+      if (!response.ok) throw new Error("Cannot load donation data")
+      return response.json()
+    })
+    .then(data => {
+    records = data
+    })
+    .catch(error => {
+    console.error(error)
+    })
+
+
+  platform.addEventListener("change", () => {
+    input.value = ""
+    result.replaceChildren()
+    input.placeholder = platform.value === "支付宝"
+      ? "请输入完整昵称或姓名最后一个字"
+      : "请输入群昵称"
+  })
+
+  function addRecord(record, label) {
+    const item = document.createElement("div")
+    item.className = "donation-result-item"
+
+    const heading = document.createElement("div")
+    heading.textContent = label
+
+    const amount = document.createElement("div")
+    amount.className = "donation-total"
+    amount.textContent = "¥" + Number(record.total).toLocaleString("zh-CN", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })
+
+    const count = document.createElement("div")
+    count.textContent = `共 ${record.count} 笔记录`
+
+    item.append(heading, amount, count)
+    result.appendChild(item)
+  }
+
+  function searchDonor() {
+    result.replaceChildren()
+    const query = withoutEmoji(input.value)
+    const selected = platform.value
+
+    if (!query) {
+      result.textContent = "请输入查询姓名或昵称"
+      return
+    }
+    if (!records) {
+      result.textContent = "数据尚未加载完成"
+      return
+    }
+    const matches = records.filter(row => {
+      if (row.platform !== selected) return false
+
+      // Full nicknames match exactly, ignoring emoji but preserving case.
+      // Masked Alipay names match the final character only.
+      if (selected === "支付宝" && row.search_type === "masked") {
+        return Array.from(query).length === 1 && row.name === query
+      }
+      return withoutEmoji(row.name) === query
+    })
+
+    if (matches.length === 0) {
+      result.textContent = "未找到对应记录，请核对输入内容"
+      return
+    }
+
+    const nicknameMatches = matches.filter(row => row.search_type !== "masked")
+    const maskedMatches = matches.filter(row => row.search_type === "masked")
+
+    if (nicknameMatches.length > 1) {
+      const note = document.createElement("p")
+      note.textContent = "找到多个去除 Emoji 后相同的完整昵称，以下分别列出，未合并金额。"
+      result.appendChild(note)
+    }
+
+    nicknameMatches.forEach(row => {
+      const label = nicknameMatches.length > 1 || maskedMatches.length
+        ? `完整昵称：${row.name}`
+        : "累计捐款金额"
+      addRecord(row, label)
+    })
+
+    if (maskedMatches.length > 0) {
+      const note = document.createElement("p")
+      note.textContent = `找到 ${maskedMatches.length} 笔支付宝脱敏姓名尾字匹配记录。相同尾字可能属于不同的人，不能直接视为个人累计捐款。`
+      result.appendChild(note)
+      maskedMatches.forEach((row, index) => {
+        addRecord(row, `尾字匹配记录 ${index + 1}`)
+      })
+    }
+  }
+
+  document.getElementById("donor-search")
+    .addEventListener("click", searchDonor)
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault()
+      searchDonor()
+    }
+  })
+})()
+</script>
+```
+
+查询结果由志愿者手动整理。如有遗漏或金额不符，请在微信群中 @WIMM 或 @大路 进行更正。
+
+## 一些说明
+
+目前的捐款记录均由志愿者手动整理、核对。
+
+- **微信捐款：** 主要根据各微信群内的捐款信息进行记录和核实。
+- **支付宝捐款：** 主要根据群友主动提供的转账截图及刘阿姨提供的收款截图整理。由于志愿者无法直接查看完整流水，部分记录需要等刘阿姨有空时再集中核对和补录，因此更新可能存在延迟。
+- **未入群捐款：** 部分捐款人直接扫码转账，未在群内提供截图。这部分支付宝捐款可根据姓名最后一个字查询，但姓名末字相同时可能无法准确区分。
+- **日期与金额：** 由于志愿者之间存在时差，部分记录日期可能相差一天左右。同一截图在不同群内重复发送，也可能导致人工统计出现遗漏或重复。
+
+目前已整理来自不同微信群的 **Excel捐款记录表**，将陆续公开供大家查阅。后续记录也会在核实后补充更新。
+
+如果后续发现记录有遗漏或错误，志愿者会在核实后调整统计数据，并在[最新动态](updates.qmd)中说明。

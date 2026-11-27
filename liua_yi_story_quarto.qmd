@@ -1,0 +1,163 @@
+---
+title: "刘女士的故事"
+page-layout: full
+toc: false
+title-block-style: none
+---
+
+```{=html}
+<style>
+/* 局部作用于故事页，保留其他 Quarto 页面的原有样式 */
+.story-layout {
+  --story-ink: #141414;
+  --story-muted: #767676;
+  --story-line: #d8d8d8;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: clamp(26px, 7vw, 70px) clamp(18px, 5vw, 38px) 110px;
+  color: var(--story-ink);
+  font-family: "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  font-weight: 400;
+}
+.story-back {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: clamp(42px, 9vw, 84px);
+  font-size: 13px;
+  letter-spacing: .02em;
+  text-decoration: none !important;
+  color: var(--story-ink) !important;
+}
+.story-back:hover { opacity: .6; }
+.story-eyebrow { font-size: 11px; letter-spacing: .18em; color: var(--story-muted); margin: 0 0 15px; }
+.story-title { font-size: clamp(34px, 7.8vw, 62px); font-weight: 450; letter-spacing: -.045em; line-height: 1.2; margin: 0 0 20px; }
+.story-lead { max-width: 640px; font-size: 15px; line-height: 1.9; margin: 0 0 14px; }
+.story-small { font-size: 12px; color: var(--story-muted); margin: 0 0 42px; }
+.story-section { margin-top: 58px; }
+.story-section-heading { margin: 0 0 17px; font-size: clamp(22px, 5vw, 29px); font-weight: 500; letter-spacing: -.025em; }
+.story-fold { border-bottom: 1px solid var(--story-line); }
+.story-fold:first-of-type { border-top: 1px solid var(--story-line); }
+.story-fold summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 35px minmax(0,1fr) 23px; gap: 12px; align-items: center; min-height: 82px; padding: 16px 0; }
+.story-fold summary::-webkit-details-marker { display: none; }
+.story-fold summary::marker { content: ''; }
+.story-fold summary:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
+.story-numeral { font-size: 12px; color: var(--story-muted); font-variant-numeric: tabular-nums; }
+.story-fold-name { font-size: clamp(17px, 4.4vw, 23px); font-weight: 450; line-height: 1.5; letter-spacing: -.025em; }
+.story-plus { width: 17px; height: 17px; position: relative; justify-self: end; }
+.story-plus::before, .story-plus::after { content: ''; position: absolute; background: #171717; top: 8px; left: 0; width: 17px; height: 1px; transition: transform .2s ease; }
+.story-plus::after { transform: rotate(90deg); }
+.story-fold[open] .story-plus::after { transform: rotate(0deg); }
+.story-fold[open] summary { padding-bottom: 8px; }
+.story-copy { padding: 9px 0 34px 47px; max-width: 680px; animation: storyFade .2s ease; }
+.story-copy p { font-size: 15px; font-weight: 400; line-height: 2.05; margin: 0 0 21px; color: #303030; }
+.story-copy h3 { font-size: 16px; font-weight: 550; margin: 24px 0 12px; }
+.story-copy a, .story-footnote a { color: var(--story-ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.story-table-scroll { width: 100%; overflow-x: auto; margin-bottom: 24px; }
+.story-copy table { width: 100%; border-collapse: collapse; min-width: 300px; font-size: 13px; }
+.story-copy th, .story-copy td { border-bottom: 1px solid #ddd; text-align: left; padding: 10px 6px; }
+.story-footnote { font-size: 13px; color: var(--story-muted); line-height: 1.85; border-top: 1px solid var(--story-line); padding-top: 26px; margin-top: 56px; }
+.story-footer-link { display: flex; justify-content: space-between; gap: 12px; text-decoration: none !important; color: var(--story-ink) !important; border-bottom: 1px solid var(--story-line); padding: 17px 0; font-size: 15px; }
+@keyframes storyFade { from { opacity:.5; transform:translateY(-3px); } to {opacity:1; transform:none;} }
+@media (max-width: 600px) {
+  .story-layout { padding: 32px 20px 70px; }
+  .story-fold summary { grid-template-columns: 27px minmax(0,1fr) 20px; gap: 8px; min-height: 73px; }
+  .story-copy { padding-left: 35px; }
+  .story-copy p { font-size: 14px; line-height: 1.95; }
+}
+@media (prefers-reduced-motion:reduce) { .story-copy { animation:none; } .story-plus::after { transition:none; } }
+</style>
+<main class="story-layout">
+<a class="story-back" href="index.html">← 返回首页</a>
+<h1 class="story-title">刘女士的故事</h1>
+
+
+<style>
+.story-opening {
+  max-width: 680px;
+  margin: 2.5rem 0 3.5rem;
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  color: #252525;
+}
+
+.story-opening p {
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 2.1;
+  letter-spacing: 0.015em;
+  margin: 0 0 1.5rem;
+}
+
+.story-opening strong {
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .story-opening {
+    margin: 2rem 0 3rem;
+  }
+
+  .story-opening p {
+    font-size: 1rem;
+    line-height: 2;
+  }
+}
+</style>
+
+<section class="story-opening">
+
+  <p>
+    2017年4月6日，刘凤梅女士收养了第一只小狗诺诺。
+    此后，越来越多无家可归的小动物来到她身边。
+    如今，这座小院里生活着<strong>133只狗狗、近30只猫咪，还有一只兔子</strong>。
+  </p>
+
+  <p>
+    小院里的日常照护大部分时间都由刘女士独自承担，
+    女儿偶尔回来帮忙。目前，救助站还没有固定的线下志愿者。
+  </p>
+
+</section>
+
+
+<section class="story-section" aria-label="刘女士和救助站的故事">
+<h2 class="story-section-heading">刘女士和救助站的故事</h2>
+<details class="story-fold">
+  <summary><span class="story-numeral">01</span><span class="story-fold-name">一条没有回头的路</span><span class="story-plus" aria-hidden="true"></span></summary>
+  <div class="story-copy"><p>刘凤梅女士出生于一九六二年，目前居住在宁夏银川。时至今日，她仍清楚地记得二零一七年四月六日那天，她救助了自己的第一只小狗诺诺，一只只有三个月大的可爱小金毛。</p>
+<p>然而，这并不是一个温情故事的开始。在动物保护法缺失、公共救助资源有限的地方，民间救助往往意味着巨大的个人牺牲。被遗弃的流浪动物源源不断，领养渠道却十分有限。随着收养的动物越来越多，日常喂养、绝育和医疗费用也不断累积，而这些开销往往只能由救助者独自承担。除此之外，每天的喂食、清洁和照护也需要投入大量时间与精力。在许多民间救助者的讲述中，「倾家荡产」「负债累累」，甚至「与家人决裂」，都是令人沮丧却又并不陌生的字眼。</p>
+<p>用刘女士自己的话说，搞救助让她「活得不人不鬼」。从救下诺诺的那一天起，她便走上了一条没有回头的路。</p>
+<p>救下诺诺之前，刘女士住在银川一处偏僻的廉租房小区。那里没有公交车经过，周围是一片荒滩。虽然西北地广人稀，这个廉租房小区的人口密度却惊人地高。同一楼层挤着许多住户，一家家住在仅有三十平方米左右的小房子里。</p>
+<p>有那么几天，刘女士连续在夜里听见小狗的惨叫。后来才知道，邻居买回来一只小金毛，却因为发现它不是纯种，而是一只「串串」，便经常打它。</p>
+<p>邻居曾问刘女士愿不愿意收养这只小狗，当时她没有答应。没过几天，小狗便被遗弃在楼下。它似乎还记得原来住的地方，一次次跑上五楼，用爪子扒着曾经的家门，想要进去。</p>
+<p>看到这一幕，刘女士终究不忍心，把小狗带回了家，给它取名诺诺。</p>
+<p>后来，她带诺诺出去散步时，又遇见一只骨瘦如柴的小流浪狗，虚弱地趴在地上。刘女士担心，如果不把它带回去，它恐怕很难活下去，于是又收留了它。</p>
+<p>就这样，刘女士陆陆续续带回了十几只流浪狗。起初只是因为朴素的想法，不救它们就会冻死饿死，没想到一次又一次的收留，让她稀里糊涂地走上了流浪动物救助这条路。</p></div>
+</details>
+<details class="story-fold">
+  <summary><span class="story-numeral">02</span><span class="story-fold-name">不断搬家的生活</span><span class="story-plus" aria-hidden="true"></span></summary>
+  <div class="story-copy"><p>随着收养的狗狗越来越多，邻居的投诉也接踵而来，刘女士最终无法继续住在原来的廉租房里。从那以后，她便带着十几只小狗开始了四处搬家的生活，辗转借住在不同的工地，连最基本的用水和用电都成了难题。</p>
+<p>为了节省租金，她夏天住帐篷，冬天住铁皮房。宁夏的冬天十分寒冷，早晨醒来时，锅碗里的水常常已经结了厚厚的冰。这样的日子，她一过就是很多年。</p>
+<p>直到五六年前，刘女士才终于搬到了现在这处偏僻的院落。这里原来的住户大多已经搬走，周围几公里几乎没有其他人家，总算不用再为养狗扰民的问题发愁。然而，在附近居民陆续搬迁的过程中，又有三十多只狗被主人遗弃，刘女士不忍心看着它们流浪，便把它们也收留了下来。</p>
+<p>这些年来，她收养的动物越来越多。如今，院子里已经生活着133只狗狗和近30只猫咪，其中大多是被主人遗弃的，也有许多年老、生病或身体残疾的动物。这群曾被人类遗弃或伤害的小生命，最终在这座几乎被世人遗忘的小院里，找到了属于自己的庇护之所。</p></div>
+</details>
+<details class="story-fold">
+  <summary><span class="story-numeral">03</span><span class="story-fold-name">靠捡废品和打零工艰难维系</span><span class="story-plus" aria-hidden="true"></span></summary>
+  <div class="story-copy"><p>刘女士没有退休金。多年来，她主要靠捡废品和在蘑菇种植基地打零工维持生活。</p>
+<p>捡废品一个月只能挣一百多元。在蘑菇基地，她按件计酬，每装一袋菌包挣三毛钱，一下午有时只能挣十几元。忙完一天的活，给狗狗们喂完食，往往已经到了晚上。这时候才轮到她自己吃饭，通常只是煮上一把挂面，加些随手采来的野菜。过去最困难的时候，她甚至一整年都舍不得买食用油、鸡蛋和肉。</p>
+<p>长年的艰苦生活中，刘女士的牙齿状况也越来越差。五十多岁时，她的牙齿开始陆续脱落，后来整个下排牙齿都掉光了。没有牙齿，吃东西变得更加困难，而安装假牙又是一笔她负担不起的费用。直到最近，她才在好心人的帮助下去看了牙医。</p>
+<p>刘女士的女儿今年四十五岁，在城里同时做着两份工作，一份是保洁，另一份是在后厨帮工。这样才勉强维系着上百只动物的食物和日常开销。多年来，她们几乎没有专门为自己添置过衣物，平时穿的衣服、盖的被褥，大多是好心人捐赠的旧物。</p>
+<p>2023年的春节，母女俩手头连过年的钱也没有。腊月二十九，刘女士借了100元，骑着三轮车进城，买了两斤肉、一些韭菜和两斤橙子。这便是母女俩那一年的年货。</p>
+<p>2026年，刘女士终于申请到了低保，每个月有了几百元的固定收入。即使生活一直十分困难，她也很少主动向外界求助。她总挂在嘴边的一句话是：「救助流浪狗是我自己的选择，不能拖别人下水。」</p></div>
+</details>
+<details class="story-fold">
+  <summary><span class="story-numeral">04</span><span class="story-fold-name">2026年年初的一场大火</span><span class="story-plus" aria-hidden="true"></span></summary>
+  <div class="story-copy"><p>2026年年初，刘女士居住的小院因彩钢房电路老化发生了一场火灾。多年来陆续搭建的棚舍和积攒的生活用品几乎全部被烧毁。回看当时的视频，刘女士站在一片漆黑的灰烬中，悲恸痛哭。回忆起那场火灾，她说，自己连一件衣服、一双鞋都没能留下。所幸，院子里的狗狗们没有在火灾中受伤。</p>
+<p>这场火灾给原本就生活艰难的刘女士带来了沉重的打击。在一些好心人的帮助下，小院的棚舍和狗圈得以重新搭建，但多年来积攒的生活用品几乎全部付之一炬，许多东西都需要重新添置。与此同时，刘女士还拖欠着几千元房租和近五千元的宠物医院医疗费。对于一个长期靠捡废品和打零工维持生活的人来说，这场突如其来的灾难，无疑让本就沉重的经济负担雪上加霜。</p></div>
+</details>
+</section>
+
+<p class="story-footnote">网站目前还没有系统拍摄和整理的救助站照片。后续将逐步补充救助站环境，以及每只小猫小狗的照片和简介。详见<a href="future-updates.html">小猫小狗的档案</a>。</p>
+<a class="story-footer-link" href="donations.html"><span>查看善款公示</span><span aria-hidden="true">↗</span></a>
+<a class="story-footer-link" href="help.html"><span>查看目前需要的帮助</span><span aria-hidden="true">↗</span></a>
+</main>
+```

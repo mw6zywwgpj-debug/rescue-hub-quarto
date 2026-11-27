@@ -1,0 +1,71 @@
+
+project:
+  type: website
+  output-dir: _site
+
+  pre-render:
+    - python3 scripts/build_gifts.py
+    - python3 scripts/build_donations.py
+
+  resources:
+    - data/donation_summary.json
+    - data/gifts_records.json
+    - images/thank-you-puppy.png
+
+lang: zh-CN
+
+website:
+  title: "刘凤梅女士的流浪动物救助站"
+
+  search: false
+  page-navigation: false
+
+  navbar:
+    background: light
+    right:
+      - text: "善款公示"
+        href: donations.qmd
+
+      - text: "物资捐赠"
+        href: gifts.qmd
+
+      - text: "刘女士的故事"
+        href: liua_yi_story_quarto.qmd
+
+      - text: "救助站目前的情况"
+        href: shelter-status.qmd
+
+      - text: "更多"
+        menu:
+          - text: "款项使用"
+            href: spending.qmd
+
+          - text: "每月花费"
+            href: supplies.qmd
+
+          - text: "绝育和就医"
+            href: medical.qmd
+
+          - text: "帮助的方式"
+            href: help.qmd
+
+          - text: "最新动态"
+            href: updates.qmd
+
+          - text: "小猫小狗档案"
+            href: future-updates.qmd
+
+  page-footer:
+    left: "救助站信息由志愿者整理。请以页面标注的更新日期和核实状态为准。"
+    right: "公开信息 · 持续更新"
+
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    include-in-header: language-switch.html
+    toc: true
+    toc-depth: 2
+    link-external-newwindow: true
+

@@ -1,0 +1,315 @@
+---
+title: "物资捐赠公示"
+toc: false
+---
+
+```{=html}
+<div id="gifts-app" class="gifts-app">
+  <p class="gifts-updated" id="gifts-updated">上次更新：2026年11月25日</p>
+  <p class="gifts-intro" id="gifts-intro" aria-live="polite">正在读取物资信息……</p>
+
+  <section class="gifts-section" aria-labelledby="gifts-categories-heading">
+    <h2 id="gifts-categories-heading">大家送来的物资</h2>
+    <div id="gifts-categories" class="gifts-categories"></div>
+  </section>
+
+  <section class="gifts-section" aria-labelledby="gifts-search-heading">
+    <h2 id="gifts-search-heading">查询捐赠物资</h2>
+    <p class="gifts-caption">可以按捐赠人的昵称或物品名称查找。</p>
+    <div class="gifts-search">
+      <div class="gifts-search-controls">
+        <input id="gifts-query" type="search" placeholder="输入昵称或物品名称" aria-label="搜索捐赠物资" autocomplete="off">
+        <select id="gifts-filter" aria-label="选择物资类别">
+          <option value="">所有物资</option>
+        </select>
+      </div>
+      <p id="gifts-result-label" class="gifts-results-meta" aria-live="polite"></p>
+      <div class="gifts-table-scroll">
+        <table class="gifts-records">
+          <thead><tr><th>捐赠朋友</th><th>物品</th><th>数量</th></tr></thead>
+          <tbody id="gifts-tbody"></tbody>
+        </table>
+      </div>
+      <p id="gifts-empty" class="gifts-empty" hidden>没有找到符合条件的物品。</p>
+      <div class="gifts-page-nav">
+        <button id="gifts-prev" type="button">上一页</button>
+        <span id="gifts-page-status" aria-live="polite"></span>
+        <button id="gifts-next" type="button">下一页</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="gifts-note">物资信息由志愿者根据寄送情况整理，部分包裹尚未核实签收。如有遗漏或错误，请在微信群联系 @WIMM 或 @大路。</p>
+</div>
+
+<style>
+.gifts-app {
+  --g-ink:#222220;
+  --g-muted:#777570;
+  --g-line:#e5e2dc;
+  --g-soft:#f8f7f4;
+  color:var(--g-ink);
+  font-family:"PingFang SC","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;
+}
+.gifts-updated {color:var(--g-muted);font-size:13px;margin:14px 0 14px}
+.gifts-intro {font-size:16px;line-height:2;max-width:760px;margin:0 0 40px;color:var(--g-ink)}
+.gifts-intro strong {font-weight:600}
+.gifts-section {margin:42px 0 48px}
+.gifts-section h2 {font-size:clamp(22px,3vw,28px);font-weight:550;letter-spacing:-.025em;margin:0 0 24px}
+.gifts-categories {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px;row-gap:4px}
+.gifts-category {border-top:1px solid var(--g-line);padding:21px 0 27px;min-width:0}
+.gifts-category h3 {font-size:17px;margin:0 0 11px;font-weight:550;letter-spacing:-.012em}
+.gifts-category-intro {color:#62615d;font-size:13px;line-height:1.95;margin:0}
+/* 小字链接直接放在每项介绍右下角，不加横线或独立按钮框 */
+.gifts-category details {margin-top:4px;padding:0;border:0}
+.gifts-category summary {display:block;width:max-content;max-width:100%;margin:0 0 0 auto;padding:4px 0;border:0;list-style:none;cursor:pointer;font-size:12px;line-height:1.5;color:var(--g-muted);font-weight:400;text-align:right;text-decoration:none}
+.gifts-category summary::-webkit-details-marker {display:none}
+.gifts-category summary::marker {content:""}
+.gifts-category summary:hover {color:var(--g-ink);text-decoration:underline;text-underline-offset:3px}
+.gifts-category details[open] summary {color:var(--g-ink)}
+.gifts-category summary:focus-visible {outline:2px solid var(--g-ink);outline-offset:4px}
+.gifts-details {padding-top:15px}
+.gifts-subtitle {font-size:12px;font-weight:550;color:var(--g-muted);margin:17px 0 7px}
+.gifts-subtitle:first-child {margin-top:0}
+.gifts-detail-row {display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #f0eeea;font-size:12px;line-height:1.65}
+.gifts-detail-row span:last-child {color:#62615d;text-align:right;overflow-wrap:anywhere}
+.gifts-caption {font-size:13px;color:var(--g-muted);margin:0 0 16px}
+.gifts-search {background:var(--g-soft);border:1px solid var(--g-line);padding:20px}
+.gifts-search-controls {display:flex;gap:10px}
+.gifts-search-controls input,.gifts-search-controls select {min-width:0;min-height:44px;border:1px solid #dcd9d3;background:#fff;color:var(--g-ink);border-radius:3px;padding:10px 12px;font:inherit;font-size:13px}
+.gifts-search-controls input {flex:2}
+.gifts-search-controls select {flex:1}
+.gifts-search-controls input:focus-visible,.gifts-search-controls select:focus-visible,.gifts-page-nav button:focus-visible {outline:2px solid var(--g-ink);outline-offset:2px}
+.gifts-results-meta {font-size:12px;color:var(--g-muted);margin:12px 0 10px}
+.gifts-results-meta:empty {display:none}
+.gifts-table-scroll {overflow-x:auto}
+.gifts-records {width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+.gifts-records th,.gifts-records td {padding:12px 8px;border-bottom:1px solid var(--g-line);text-align:left;vertical-align:top;overflow-wrap:anywhere;line-height:1.65}
+.gifts-records th {font-size:12px;font-weight:550;color:#62615d}
+.gifts-records th:nth-child(1),.gifts-records td:nth-child(1) {width:32%}
+.gifts-records th:nth-child(2),.gifts-records td:nth-child(2) {width:45%}
+.gifts-records th:nth-child(3),.gifts-records td:nth-child(3) {width:23%}
+.gifts-empty,.gifts-note {color:var(--g-muted);font-size:12px;line-height:1.85}
+.gifts-page-nav {display:flex;justify-content:center;align-items:center;gap:16px;margin:22px 0 2px;font-size:12px}
+.gifts-page-nav button {background:#fff;border:1px solid #dcd9d3;padding:9px 12px;cursor:pointer;color:var(--g-ink)}
+.gifts-page-nav button:disabled {opacity:.35;cursor:default}
+.gifts-note {margin:18px 0 30px}
+@media(max-width:700px) {
+  .gifts-categories {grid-template-columns:1fr}
+  .gifts-search {padding:12px}
+  .gifts-search-controls {flex-wrap:wrap}
+  .gifts-search-controls input {flex:1 1 100%}
+  .gifts-search-controls select {flex:1 1 100%}
+  .gifts-records th,.gifts-records td {padding:10px 5px;font-size:12px}
+}
+</style>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  if (!$('gifts-app')) return;
+
+  // These are only display names. Data categories still match build_gifts.py.
+  const categories = [
+    {key:'食物加饮用水',title:'食物与饮水',items:[
+      [/鸡胸|雞胸/,'鸡胸肉'],[/大米|玉米|麦片|麥片/,'米面谷物'],
+      [/饮用水|飲用水|怡宝|怡寶/,'饮用水'],[/鸡蛋|雞蛋/,'鸡蛋'],
+      [/牛奶/,'牛奶'],[/蛋白粉|五黑粉|藕粉/,'营养食品'],[/冻干|凍乾|零食/,'宠物零食']
+    ]},
+    {key:'毛毯、被褥与窝垫',title:'毛毯、被褥与窝垫',items:[
+      [/毛毯|毯子/,'毛毯'],[/被子|厚被|棉被|垫被/,'被褥'],
+      [/猫窝/,'猫窝'],[/狗窝/,'狗窝'],[/床垫/,'床垫'],
+      [/暖垫|猫垫|厚垫/,'窝垫'],[/毛毡|绒布/,'保暖织物']
+    ]},
+    {key:'医疗、卫生与护理',title:'医疗与日常护理',items:[
+      [/止血|云南白药|雲南白藥/,'止血药品'],[/消毒|碘伏|碘酒/,'消毒用品'],
+      [/棉签/,'医用棉签'],[/药膏|软膏|膏药|噴霧|喷雾/,'外用药品'],
+      [/葡萄糖/,'葡萄糖液'],[/抽[纸紙]|毛巾/,'清洁用品'],
+      [/护手霜|面霜|润唇/,'护理用品']
+    ]},
+    {key:'衣物与取暖',title:'衣物与冬季取暖',items:[
+      [/煤|炭/,'煤炭'],[/暖贴|暖貼|暖宝宝|暖手/,'暖贴与暖手宝'],
+      [/靴|鞋|拖鞋/,'保暖鞋靴'],[/裤|褲|背心|袜|襪/,'保暖衣物'],
+      [/围脖|圍脖|围巾|圍巾/,'围巾'],[/手套/,'手套']
+    ]},
+    {key:'生活设备',title:'日常生活设备',items:[
+      [/电水壶/,'电水壶'],[/照明灯|电灯/,'照明灯'],
+      [/一氧化碳|传感器/,'一氧化碳传感器'],[/不锈钢|不鏽鋼/,'不锈钢容器'],
+      [/水桶/,'水桶'],[/插座|配电/,'用电设备']
+    ]}
+  ];
+  const categoryNames = categories.map(c => c.key);
+  const pageSize = 20;
+  const collator = new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'});
+  const search = $('gifts-query');
+  const filter = $('gifts-filter');
+  const tbody = $('gifts-tbody');
+  const empty = $('gifts-empty');
+  const prev = $('gifts-prev');
+  const next = $('gifts-next');
+  let allRecords = [];
+  let page = 1;
+
+  function node(tag,cls,value) {
+    const element = document.createElement(tag);
+    if (cls) element.className = cls;
+    if (value !== undefined) element.textContent = String(value);
+    return element;
+  }
+  function removeEmoji(s) {
+    const str = String(s || '').normalize('NFC').trim();
+    const clean = str.replace(/[0-9#*]\uFE0F?\u20E3/gu,'')
+      .replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}]/gu,'')
+      .replace(/[\uFE0E\uFE0F\u200D\u20E3]/gu,'').trim();
+    return clean || str;
+  }
+  function naturalList(items) {
+    return items.join('、');
+  }
+  function featuresFor(config,records) {
+    const featureNames = config.items.filter(([re]) => records.some(r => re.test(r.item)))
+      .map(([,label]) => label);
+    // Keep the preview readable. All individual items remain in the expanded list.
+    const shortList = featureNames.slice(0,7);
+    return shortList.length ? '包括'+naturalList(shortList)+'等。' : '';
+  }
+  function numberText(n) {
+    return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+  }
+  function parseSimpleQuantity(item,qty) {
+    let q = String(qty || '').replace(/\s+/g,'');
+    if (!q) return null;
+    const trimmedItem = String(item || '').replace(/\s+/g,'');
+    if (trimmedItem && q.startsWith(trimmedItem)) q = q.slice(trimmedItem.length);
+    const match = q.match(/^(\d+(?:\.\d+)?)(斤|件|个|個|条|條|支|枝|包|袋|盒|箱|瓶|罐|双|雙|枚|贴|貼|片|桶|升|公斤|千克|kg|KG|克|g)$/);
+    if (!match) return null;
+    let n = Number(match[1]);
+    let unit = match[2];
+    if (unit === '公斤' || unit === '千克' || unit.toLowerCase() === 'kg') {n *= 2;unit = '斤';}
+    if (unit === '克' || unit === 'g') {n /= 500;unit = '斤';}
+    if (unit === '個') unit = '个';
+    if (unit === '條') unit = '条';
+    if (unit === '雙') unit = '双';
+    if (unit === '貼') unit = '贴';
+    return {n,unit};
+  }
+  function appendDetailRows(section,records) {
+    // Group by the displayed item and add amounts only when units are compatible.
+    const groups = new Map();
+    for (const r of records) {
+      const item = String(r.item || '').trim();
+      if (!item) continue;
+      if (!groups.has(item)) groups.set(item,{amounts:new Map(),other:new Set(),unknown:false});
+      const group = groups.get(item);
+      const parsed = parseSimpleQuantity(item,r.qty);
+      if (parsed) {
+        group.amounts.set(parsed.unit,(group.amounts.get(parsed.unit)||0)+parsed.n);
+      } else if (String(r.qty || '').trim()) {
+        group.other.add(String(r.qty).trim());
+      } else {
+        group.unknown = true;
+      }
+    }
+    for (const [item,group] of groups) {
+      const parts = [...group.amounts].map(([unit,n]) => numberText(n)+unit);
+      parts.push(...group.other);
+      if (group.unknown) parts.push('部分数量未注明');
+      const line = node('div','gifts-detail-row');
+      line.append(node('span','',item),node('span','',parts.join('，') || '数量未注明'));
+      section.append(line);
+    }
+  }
+  function renderCategory(config,records) {
+    const section = node('section','gifts-category');
+    section.append(node('h3','',config.title));
+    let introduction = featuresFor(config,records);
+    if (config.key === '食物加饮用水') {
+      introduction = '包括狗粮、猫粮、鸡胸肉、米面谷物、饮用水和其他食品。';
+    }
+    section.append(node('p','gifts-category-intro',introduction));
+    const details = node('details');
+    details.append(node('summary','', '查看具体物品'));
+    const inner = node('div','gifts-details');
+    const bySubcategory = new Map();
+    for (const r of records) {
+      const sub = r.subcategory || '其他';
+      if (!bySubcategory.has(sub)) bySubcategory.set(sub,[]);
+      bySubcategory.get(sub).push(r);
+    }
+    for (const [sub,items] of bySubcategory) {
+      inner.append(node('h4','gifts-subtitle',sub));
+      appendDetailRows(inner,items);
+    }
+    details.append(inner);
+    section.append(details);
+    return section;
+  }
+  function renderTable() {
+    const term = search.value.trim();
+    const clean = removeEmoji(term).toLocaleLowerCase();
+    const selected = filter.value;
+    const matches = allRecords.filter(r => {
+      if (selected && r.category !== selected) return false;
+      if (!term) return true;
+      return removeEmoji(r.name).toLocaleLowerCase().includes(clean)
+        || r.name.toLocaleLowerCase().includes(term.toLocaleLowerCase())
+        || r.item.toLocaleLowerCase().includes(term.toLocaleLowerCase());
+    });
+    const totalPages = Math.max(1,Math.ceil(matches.length/pageSize));
+    page = Math.min(page,totalPages);
+    tbody.replaceChildren();
+    for (const r of matches.slice((page-1)*pageSize,page*pageSize)) {
+      const row = node('tr');
+      for (const value of [r.name,r.item,r.qty || '未注明']) row.append(node('td','',value));
+      tbody.append(row);
+    }
+    $('gifts-result-label').textContent = term || selected ? '找到 ' + matches.length + ' 项物资' : '';
+    empty.hidden = matches.length !== 0;
+    $('gifts-page-status').textContent = matches.length ? '第 '+page+' / '+totalPages+' 页' : '';
+    prev.disabled = page <= 1 || !matches.length;
+    next.disabled = page >= totalPages || !matches.length;
+  }
+  search.addEventListener('input',() => {page=1;renderTable();});
+  filter.addEventListener('change',() => {page=1;renderTable();});
+  prev.addEventListener('click',() => {if (page>1) {page--;renderTable();}});
+  next.addEventListener('click',() => {page++;renderTable();});
+
+  fetch('./data/gifts_records.json',{cache:'no-store'})
+    .then(response => {if (!response.ok) throw new Error('HTTP '+response.status);return response.json();})
+    .then(data => {
+      const s = data.summary;
+      const intro = $('gifts-intro');
+      intro.replaceChildren(
+        document.createTextNode('目前已登记来自 '),
+        node('strong','',s.distinct_nicknames + '位朋友'),
+        document.createTextNode(' 的 '),
+        node('strong','',s.total_entries + '份物资捐赠'),
+        document.createTextNode('，其中狗粮与猫粮共 '),
+        node('strong','',numberText(
+          Number(s.dog_food_jin || 0) + Number(s.cat_food_jin || 0) + Number(s.mixed_food_jin || 0)
+        ) + '斤'),
+        
+        document.createTextNode('。')
+
+      );
+      allRecords = Array.isArray(data.records) ? data.records.filter(r => String(r.item || "").trim()) : [];
+      allRecords.sort((a,b) => collator.compare(a.name,b.name)||collator.compare(a.item,b.item));
+      const container = $('gifts-categories');
+      container.replaceChildren();
+      for (const config of categories) {
+        const matches = allRecords.filter(r => r.category === config.key);
+        if (!matches.length) continue;
+        container.append(renderCategory(config,matches));
+        const option = node('option','',config.title);
+        option.value = config.key;
+        filter.append(option);
+      }
+      renderTable();
+    })
+    .catch(error => {
+      console.error('物资信息加载失败',error);
+      $('gifts-intro').textContent = '物资信息暂时无法显示，请稍后再查看。';
+    });
+})();
+</script>
+```

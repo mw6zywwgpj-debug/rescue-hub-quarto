@@ -1,0 +1,40 @@
+
+<style>
+#zh-switch {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 1000;
+  display: flex;
+  gap: 0;
+  padding: 3px;
+  background: #fff;
+  border: 1px solid #dededb;
+  border-radius: 4px;
+  font-family: "PingFang SC", system-ui, sans-serif;
+}
+
+#zh-switch button {
+  border: 0;
+  background: transparent;
+  padding: 5px 10px;
+  color: #777570;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#zh-switch button[aria-pressed="true"] {
+  color: #191919;
+  background: #f0efed;
+}
+
+@media (max-width: 600px) {
+  #zh-switch {
+    left: 12px;
+    bottom: 12px;
+  }
+}
+</style>
+
+<script defer src="assets/opencc-full.js"></script>
+<script defer src="assets/language-switch.js"></script>

@@ -1,0 +1,323 @@
+
+---
+title: "刘凤梅女士和她的救助站"
+page-layout: full
+toc: false
+title-block-style: none
+format:
+  html:
+    css: editorial-home.css
+    include-after-body:
+      - editorial-home-loader.html
+---
+
+```{=html}
+<div class="editorial-home">
+  <header class="ed-header">
+    <a class="ed-brand" href="index.html">刘凤梅女士和她的救助站</a>
+    <div class="ed-header-side">
+      <button type="button" class="ed-header-btn" id="ed-menu-btn" aria-controls="ed-menu" aria-expanded="false" aria-label="打开导航">目录<span class="ed-hamburger"><i></i><i></i></span></button>
+    </div>
+  </header>
+
+  <section class="ed-hero" aria-label="网站首页">
+    <figure class="ed-hero-photo">
+      <img src="images/cat-roof.jpg" alt="一只橘白相间的猫坐在屋顶瓦片上" fetchpriority="high">
+    </figure>
+    <div class="ed-hero-content">
+      <div class="ed-overline">A PLACE FOR THE FORGOTTEN</div>
+      <h1>刘凤梅女士<br>和她的救助站</h1>
+      <p class="ed-hero-sub">从2017年开始，她陆续收留了那些无家可归的小动物</p>
+    </div>
+    
+    <a class="ed-scroll-hint" href="#ed-entries">
+      <span aria-hidden="true">↓</span>
+    </a>
+    </section>
+
+
+  <main class="ed-main" id="ed-entries">
+    <nav class="ed-entry-list" aria-label="网站主要页面">
+      <a class="ed-entry ed-reveal" href="donations.html">
+        <span class="ed-entry-index">01</span>
+        <span class="ed-entry-name">善款公示</span>
+        <span class="ed-entry-desc">每一笔善款的记录</span>
+        <span class="ed-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="ed-entry ed-reveal" href="gifts.html">
+        <span class="ed-entry-index">02</span>
+        <span class="ed-entry-name">物资捐赠</span>
+        <span class="ed-entry-desc">收到的食物、被褥和生活用品</span>
+        <span class="ed-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="ed-entry ed-reveal" href="liua_yi_story_quarto.html">
+        <span class="ed-entry-index">03</span>
+        <span class="ed-entry-name">刘女士的故事</span>
+        <span class="ed-entry-desc">听听刘女士这近十年的故事</span>
+        <span class="ed-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="ed-entry ed-reveal" href="shelter-status.html">
+        <span class="ed-entry-index">04</span>
+        <span class="ed-entry-name">救助站目前的情况</span>
+        <span class="ed-entry-desc">日常开支、医疗和生活环境</span>
+        <span class="ed-arrow" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
+    <section class="ed-story" aria-label="帮助的方式">
+      <div class="ed-reveal">
+        <h2>从认养一只流浪动物开始。</h2>
+      </div>
+      <div class="ed-story-panel ed-reveal">
+        <a href="help.html">
+          <span>帮助的方式</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ed-footer">
+    <span>刘凤梅女士和她的救助站</span>
+    <button class="ed-reopen" type="button" data-ed-reopen>重读感谢信</button>
+  </footer>
+
+  <div class="ed-menu" id="ed-menu" hidden role="dialog" aria-label="网站目录">
+    <button class="ed-menu-close" type="button" data-ed-close-menu aria-label="关闭目录">×</button>
+    <nav aria-label="网站目录">
+      <a href="donations.html">善款公示 <span>↗</span></a>
+      <a href="gifts.html">物资捐赠 <span>↗</span></a>
+      <a href="liua_yi_story_quarto.html">刘女士的故事 <span>↗</span></a>
+      <a href="shelter-status.html">救助站目前的情况 <span>↗</span></a>
+      <a href="updates.html">最新动态 <span>↗</span></a>
+    </nav>
+  </div>
+
+  <div class="ed-intro" id="ed-intro" role="dialog" aria-label="写给捐赠朋友的感谢信" aria-modal="true" hidden>
+    <div class="ed-intro-photo">
+      <img src="images/cat-roof.jpg" alt="一只橘白猫坐在旧屋顶上">
+    </div>
+
+    <div class="ed-intro-panel">
+      <button class="ed-intro-close" type="button" data-ed-close-intro aria-label="关闭感谢信">×</button>
+
+      <div class="ed-intro-overline">写给每一位朋友</div>
+      <h2>谢谢你们，<br>陪小院走到这里。</h2>
+
+      <p class="ed-intro-lead" id="ed-intro-lead">
+        感谢每一位帮助刘女士和小院里动物的朋友。
+      </p>
+
+      <div class="ed-stats" aria-live="polite">
+        <div class="ed-stat">
+          <strong id="ed-friends">读取中…</strong>
+          <span>朋友捐款捐物</span>
+        </div>
+
+        <div class="ed-stat">
+          <strong id="ed-amount">读取中…</strong>
+          <span>已登记善款</span>
+        </div>
+
+        <div class="ed-stat">
+          <strong id="ed-materials">读取中…</strong>
+          <span>物资捐赠</span>
+        </div>
+
+        <div class="ed-stat">
+          <strong id="ed-food">读取中…</strong>
+          <span>网友寄送的狗粮与猫粮</span>
+        </div>
+      </div>
+
+      <p id="ed-data-error" role="status" hidden style="font-size:12px;color:#777570;line-height:1.8;">
+        统计数据暂时无法读取，请稍后刷新页面。
+      </p>
+
+      <div class="ed-intro-bottom"></div>
+      <button class="ed-enter" type="button" data-ed-close-intro>进入网站 &nbsp; ↗</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+
+  // 更新页面上指定位置的文字
+  function updateText(id, value) {
+    const element = document.getElementById(id);
+    if (element) {
+      element.textContent = value;
+    }
+  }
+
+  // 从网站实际发布的 JSON 文件获取数据
+  Promise.all([
+    fetch('./data/donation_summary.json', {
+      cache: 'no-store'
+    }),
+    fetch('./data/gifts_records.json', {
+      cache: 'no-store'
+    })
+  ])
+
+  .then(async ([cashResponse, giftsResponse]) => {
+
+    if (!cashResponse.ok || !giftsResponse.ok) {
+      throw new Error('无法读取捐赠数据');
+    }
+
+    return Promise.all([
+      cashResponse.json(),
+      giftsResponse.json()
+    ]);
+  })
+
+  .then(([cash, gifts]) => {
+
+    if (
+      !Array.isArray(cash) ||
+      !gifts ||
+      !gifts.summary ||
+      !Array.isArray(gifts.records)
+    ) {
+      throw new Error('捐赠数据格式不正确');
+    }
+
+    // 1. 计算累计善款
+    // 使用整数分，避免浮点数累计误差
+
+    const totalCents = cash.reduce((sum, record) => {
+      const amount = Number(record.total);
+
+      if (!Number.isFinite(amount)) {
+        throw new Error('善款金额有误');
+      }
+
+      return sum + Math.round(amount * 100);
+    }, 0);
+
+    const totalAmount = totalCents / 100;
+
+    // 2. 计算已登记物资数量
+    // 只统计有明确物品名称的记录
+
+    const materialRows = gifts.records.filter(record =>
+      String(record.item || '').trim()
+    );
+
+    const materialCount = materialRows.length;
+
+    // 3. 计算粮食重量
+    // 狗粮 + 猫粮 + 混合粮
+
+    const summary = gifts.summary;
+
+    const weights = [
+      summary.dog_food_jin,
+      summary.cat_food_jin,
+      summary.mixed_food_jin
+    ].map(Number);
+
+    if (
+      weights.some(weight =>
+        !Number.isFinite(weight) || weight < 0
+      )
+    ) {
+      throw new Error('粮食重量数据有误');
+    }
+
+    const foodTotal = weights.reduce(
+      (sum, weight) => sum + weight,
+      0
+    );
+
+    // 4. 估算帮助过小院的朋友人数
+    // 现金和物资的昵称合并去重
+    // 不使用只有尾字的脱敏支付宝姓名
+
+    const names = new Set();
+
+    function addName(name) {
+      const cleanName = String(name || '')
+        .normalize('NFC')
+        .trim();
+
+      if (cleanName) {
+        names.add(cleanName);
+      }
+    }
+
+    cash.forEach(record => {
+      if (record.search_type !== 'masked') {
+        addName(record.name);
+      }
+    });
+
+    materialRows.forEach(record => {
+      addName(record.name);
+    });
+
+    // 按十位四舍五入，人数只作估算
+    const approximateFriends =
+      Math.floor((names.size + 5) / 10) * 10;
+
+    const friendsLabel =
+      '约' + approximateFriends + '位';
+
+    // 5. 把最新统计结果写入感谢信
+
+    updateText('ed-friends', friendsLabel);
+
+    updateText(
+      'ed-intro-lead',
+      '感谢' + friendsLabel +
+      '朋友为刘女士和小院里的动物送来善款与物资，还有毛毯、被褥、煤炭等日常用品。'
+    );
+
+    updateText(
+      'ed-amount',
+      '¥' + totalAmount.toLocaleString('zh-CN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })
+    );
+
+    updateText(
+      'ed-materials',
+      materialCount + '项'
+    );
+
+    updateText(
+      'ed-food',
+      Number(foodTotal.toFixed(2)) + '斤'
+    );
+
+  })
+
+  .catch(error => {
+
+    console.error('首页感谢信数据加载失败', error);
+
+    // 加载失败不显示过时统计
+
+    updateText('ed-friends', '暂不可用');
+    updateText('ed-amount', '暂不可用');
+    updateText('ed-materials', '暂不可用');
+    updateText('ed-food', '暂不可用');
+
+    const errorMessage =
+      document.getElementById('ed-data-error');
+
+    if (errorMessage) {
+      errorMessage.hidden = false;
+    }
+
+  });
+
+})();
+</script>
+```

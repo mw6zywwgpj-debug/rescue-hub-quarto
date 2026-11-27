@@ -1,0 +1,140 @@
+
+---
+title: "最新动态"
+---
+
+```{=html}
+<style>
+.latest-announcement {
+  --news-ink: #242424;
+  --news-muted: #777570;
+  --news-line: #dededb;
+
+  width: 100%;
+  max-width: 780px;
+  margin: 2rem 0 5rem;
+
+  color: var(--news-ink);
+  font-family:
+    "PingFang SC",
+    "Noto Sans SC",
+    "Source Han Sans SC",
+    system-ui,
+    sans-serif;
+}
+
+.latest-announcement-label {
+  margin: 0 0 30px;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--news-muted);
+}
+
+.latest-announcement-list {
+  border-top: 1px solid var(--news-line);
+}
+
+.latest-announcement-item {
+  display: grid;
+  grid-template-columns: 135px minmax(0, 1fr);
+  column-gap: 34px;
+
+  padding: 30px 0;
+  border-bottom: 1px solid var(--news-line);
+}
+
+.latest-announcement-date {
+  padding-top: 4px;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--news-muted);
+  white-space: nowrap;
+}
+
+.latest-announcement-text {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: 0.01em;
+  color: var(--news-ink);
+}
+
+@media (max-width: 600px) {
+  .latest-announcement {
+    margin: 1.5rem 0 3.5rem;
+  }
+
+  .latest-announcement-label {
+    margin-bottom: 23px;
+  }
+
+  .latest-announcement-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px 0;
+  }
+
+  .latest-announcement-date {
+    padding-top: 0;
+    font-size: 12px;
+  }
+
+  .latest-announcement-text {
+    font-size: 14px;
+    line-height: 1.95;
+  }
+}
+</style>
+
+<div class="latest-announcement">
+
+  <div class="latest-announcement-label">
+    小站公告
+  </div>
+
+  <div class="latest-announcement-list">
+
+    <div class="latest-announcement-item">
+      <div class="latest-announcement-date">
+        2026年11月26日
+      </div>
+      <div class="latest-announcement-text">
+        📦 短短不到两周，大家就为刘女士和毛孩子们登记捐赠了809斤猫狗粮，还有好多毛毯、被褥、猫狗窝、保暖衣物、米面、饮用水和药品！感谢每一位朋友。
+      </div>
+    </div>
+
+    <div class="latest-announcement-item">
+      <div class="latest-announcement-date">
+        2026年11月24日
+      </div>
+      <div class="latest-announcement-text">
+        🎉 好消息！刘女士已经去看牙医啦！🦷 希望阿姨今后能好好吃饭！
+      </div>
+    </div>
+
+    <div class="latest-announcement-item">
+      <div class="latest-announcement-date">
+        2026年11月21日
+      </div>
+      <div class="latest-announcement-text">
+        🐶 刘女士用大家筹集的善款，为狗狗们购买了900斤狗粮！！
+      </div>
+    </div>
+
+    <div class="latest-announcement-item">
+      <div class="latest-announcement-date">
+        2026年11月15日左右
+      </div>
+      <div class="latest-announcement-text">
+        🪵 刘女士购买了一批过冬煤炭，寒冷的冬天终于好过一点。
+      </div>
+    </div>
+
+  </div>
+
+</div>
+```

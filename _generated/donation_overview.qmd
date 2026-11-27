@@ -1,0 +1,40 @@
+```{=html}
+<section class="donation-thanks-card" aria-label="善款登记概览">
+
+  <p class="donation-thanks-kicker">
+    DONATION RECORDS <span>／ 善款公示</span>
+  </p>
+
+  <h2 class="donation-thanks-heading">
+    谢谢每一位帮助小院的朋友。
+  </h2>
+
+  <div class="donation-thanks-metrics">
+
+    <div class="donation-thanks-primary">
+      <p class="donation-thanks-caption">
+        目前已登记善款
+      </p>
+
+      <p class="donation-thanks-amount">
+        <span class="donation-currency">¥</span>9,886.69
+      </p>
+    </div>
+
+    <div class="donation-thanks-secondary">
+      <strong class="donation-thanks-count">
+        85
+      </strong>
+
+      <span class="donation-thanks-count-label">
+        笔捐款记录
+      </span>
+    </div>
+
+  </div>
+
+
+  
+
+</section>
+```
