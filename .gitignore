@@ -16,3 +16,5 @@ _site/
 **/*.quarto_ipynb
 
 index.qmd.backup*
+
+/.quarto/
